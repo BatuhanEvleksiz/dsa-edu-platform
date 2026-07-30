@@ -1,0 +1,257 @@
+/* ============================================
+   Sidebar Navigation
+   ============================================ */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 280px;
+    height: 100vh;
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border-color);
+    padding: var(--spacing-lg);
+    overflow-y: auto;
+    z-index: 100;
+    transition: transform var(--transition-normal);
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-xl);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 2px solid var(--border-color);
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+}
+
+.logo-accent {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-primary);
+}
+
+/* ============================================
+   Navigation Sections
+   ============================================ */
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.nav-section {
+    margin-bottom: var(--spacing-md);
+}
+
+.nav-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-tertiary);
+    margin-bottom: var(--spacing-sm);
+    padding-left: var(--spacing-sm);
+}
+
+.nav-list {
+    list-style: none;
+}
+
+.nav-link {
+    display: block;
+    padding: 0.75rem var(--spacing-sm);
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all var(--transition-fast);
+    position: relative;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+}
+
+.nav-link::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 0;
+    background: var(--accent-gradient);
+    border-radius: 0 2px 2px 0;
+    transition: height var(--transition-fast);
+}
+
+.nav-link:hover {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    padding-left: calc(var(--spacing-sm) + 8px);
+}
+
+.nav-link:hover::before {
+    height: 60%;
+}
+
+.nav-link.active {
+    background: var(--accent-gradient);
+    color: white;
+    font-weight: 600;
+}
+
+.nav-link.active::before {
+    height: 0;
+}
+
+/* ============================================
+   Challenge Section
+   ============================================ */
+.challenge-section {
+    margin-top: auto;
+    padding-top: var(--spacing-lg);
+    border-top: 2px solid var(--border-color);
+}
+
+.challenge-title {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 0.9rem;
+}
+
+.challenge-link {
+    background: var(--accent-gradient);
+    color: white !important;
+    font-weight: 600;
+    text-align: center;
+    padding: 1rem;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.challenge-link::before {
+    display: none;
+}
+
+.challenge-link::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+}
+
+.challenge-link:hover::after {
+    width: 300px;
+    height: 300px;
+}
+
+.challenge-link:hover {
+    padding-left: var(--spacing-sm);
+    transform: scale(1.05);
+}
+
+/* ============================================
+   Mobile Responsive
+   ============================================ */
+@media (max-width: 968px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+    
+    .sidebar.active {
+        transform: translateX(0);
+    }
+    
+    .menu-toggle {
+        display: block;
+    }
+    
+    /* Mobile menu button */
+    .mobile-menu-btn {
+        position: fixed;
+        top: 1rem;
+        left: 1rem;
+        z-index: 101;
+        width: 50px;
+        height: 50px;
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        cursor: pointer;
+        box-shadow: var(--shadow-md);
+    }
+}
+
+/* ============================================
+   Sidebar Scrollbar
+   ============================================ */
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: var(--accent-primary);
+    border-radius: 3px;
+}
+
+/* ============================================
+   Navigation Animations
+   ============================================ */
+.nav-link {
+    animation: slideInLeft 0.3s ease forwards;
+    opacity: 0;
+}
+
+.nav-section:nth-child(1) .nav-link:nth-child(1) { animation-delay: 0.1s; }
+.nav-section:nth-child(1) .nav-link:nth-child(2) { animation-delay: 0.15s; }
+.nav-section:nth-child(1) .nav-link:nth-child(3) { animation-delay: 0.2s; }
+.nav-section:nth-child(1) .nav-link:nth-child(4) { animation-delay: 0.25s; }
+.nav-section:nth-child(2) .nav-link:nth-child(1) { animation-delay: 0.3s; }
+.nav-section:nth-child(2) .nav-link:nth-child(2) { animation-delay: 0.35s; }
+.nav-section:nth-child(2) .nav-link:nth-child(3) { animation-delay: 0.4s; }
+.nav-section:nth-child(2) .nav-link:nth-child(4) { animation-delay: 0.45s; }
+.nav-section:nth-child(3) .nav-link:nth-child(1) { animation-delay: 0.5s; }
+.nav-section:nth-child(3) .nav-link:nth-child(2) { animation-delay: 0.55s; }
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}

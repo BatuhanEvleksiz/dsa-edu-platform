@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA Interactive Learning Platform</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/visualizations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <span class="sun-icon">☀️</span>
+        <span class="moon-icon">🌙</span>
+    </button>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2 class="logo">DSA<span class="logo-accent">Learn</span></h2>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <h3 class="nav-title">Data Structures</h3>
+                <ul class="nav-list">
+                    <li><a href="#" data-module="avl" class="nav-link">AVL Trees</a></li>
+                    <li><a href="#" data-module="bst" class="nav-link">Binary Search Trees</a></li>
+                    <li><a href="#" data-module="linkedlist" class="nav-link">Linked Lists (Singly)</a></li>
+                    <li><a href="#" data-module="doublylinkedlist" class="nav-link">Doubly Linked Lists</a></li>
+                    <li><a href="#" data-module="circularlinkedlist" class="nav-link">Circular Linked Lists</a></li>
+                    <li><a href="#" data-module="stack" class="nav-link">Stacks & Queues</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-section">
+                <h3 class="nav-title">Sorting Algorithms</h3>
+                <ul class="nav-list">
+                    <li><a href="#" data-module="bubble" class="nav-link">Bubble Sort</a></li>
+                    <li><a href="#" data-module="quick" class="nav-link">Quick Sort</a></li>
+                    <li><a href="#" data-module="merge" class="nav-link">Merge Sort</a></li>
+                    <li><a href="#" data-module="insertion" class="nav-link">Insertion Sort</a></li>
+                    <li><a href="#" data-module="selection" class="nav-link">Selection Sort</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-section">
+                <h3 class="nav-title">Search Algorithms</h3>
+                <ul class="nav-list">
+                    <li><a href="#" data-module="linear" class="nav-link">Linear Search</a></li>
+                    <li><a href="#" data-module="binary" class="nav-link">Binary Search</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-section challenge-section">
+                <h3 class="nav-title challenge-title">🏆 Challenge Mode</h3>
+                <ul class="nav-list">
+                    <li><a href="#" data-module="challenge" class="nav-link challenge-link">Enter Challenge</a></li>
+                </ul>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Dashboard (Default View) -->
+        <section class="dashboard active" id="dashboard">
+            <div class="hero-section">
+                <h1 class="hero-title">Master Data Structures & Algorithms</h1>
+                <p class="hero-subtitle">Interactive visualizations to accelerate your learning journey</p>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-card" data-aos="fade-up">
+                    <div class="card-icon">🌳</div>
+                    <h3>Data Structures</h3>
+                    <p>Data structures are specialized formats for organizing, processing, and storing data. They provide efficient ways to manage and access information, forming the foundation of software engineering.</p>
+                    <div class="card-features">
+                        <span class="feature-tag">Trees</span>
+                        <span class="feature-tag">Lists</span>
+                        <span class="feature-tag">Graphs</span>
+                        <span class="feature-tag">Stacks</span>
+                    </div>
+                    <p class="card-detail">Understanding data structures enables you to choose the right tool for each problem, optimizing both time and space complexity. From simple arrays to complex self-balancing trees, each structure has unique strengths and trade-offs.</p>
+                </div>
+
+                <div class="info-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card-icon">⚡</div>
+                    <h3>Algorithms</h3>
+                    <p>Algorithms are step-by-step procedures for solving computational problems. They transform inputs into desired outputs through systematic operations, defining how we manipulate and analyze data.</p>
+                    <div class="card-features">
+                        <span class="feature-tag">Sorting</span>
+                        <span class="feature-tag">Searching</span>
+                        <span class="feature-tag">Traversal</span>
+                        <span class="feature-tag">Optimization</span>
+                    </div>
+                    <p class="card-detail">Mastering algorithms means understanding when to use binary search over linear search, or why quicksort outperforms bubble sort on large datasets. Every algorithm has its optimal use case.</p>
+                </div>
+            </div>
+
+            <div class="features-section">
+                <h2 class="section-title">What You'll Learn</h2>
+                <div class="features-grid">
+                    <div class="feature-item" data-aos="zoom-in">
+                        <div class="feature-number">01</div>
+                        <h4>Visual Learning</h4>
+                        <p>Watch algorithms execute step-by-step with smooth, intuitive animations</p>
+                    </div>
+                    <div class="feature-item" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="feature-number">02</div>
+                        <h4>Interactive Controls</h4>
+                        <p>Insert, delete, search - manipulate data structures in real-time</p>
+                    </div>
+                    <div class="feature-item" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="feature-number">03</div>
+                        <h4>Complexity Analysis</h4>
+                        <p>Understand time and space complexity with live performance metrics</p>
+                    </div>
+                    <div class="feature-item" data-aos="zoom-in" data-aos-delay="300">
+                        <div class="feature-number">04</div>
+                        <h4>Challenge Yourself</h4>
+                        <p>Test your knowledge with scored challenges and problem-solving exercises</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-section">
+                <h2>Ready to Begin?</h2>
+                <p>Select a topic from the sidebar to start your learning journey</p>
+                <div class="cta-arrow">←</div>
+            </div>
+        </section>
+
+        <!-- Module Container (Dynamic Content) -->
+        <section class="module-container" id="moduleContainer">
+            <!-- Module content will be loaded dynamically -->
+        </section>
+
+        <!-- Challenge Mode Container -->
+        <section class="challenge-container" id="challengeContainer" style="display: none;">
+            <!-- Challenge content will be loaded dynamically -->
+        </section>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/datastructures/avl.js"></script>
+    <script src="js/datastructures/bst.js"></script>
+    <script src="js/datastructures/linkedlist.js"></script>
+    <script src="js/datastructures/doublylinkedlist.js"></script>
+    <script src="js/datastructures/circularlinkedlist.js"></script>
+    <script src="js/datastructures/stack.js"></script>
+    <script src="js/algorithms/bubblesort.js"></script>
+    <script src="js/algorithms/quicksort.js"></script>
+    <script src="js/algorithms/mergesort.js"></script>
+    <script src="js/algorithms/insertionsort.js"></script>
+    <script src="js/algorithms/selectionsort.js"></script>
+    <script src="js/algorithms/binarysearch.js"></script>
+    <script src="js/algorithms/linearsearch.js"></script>
+    <script src="js/challenge/challenge.js"></script>
+</body>
+</html>
